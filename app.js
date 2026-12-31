@@ -1435,11 +1435,11 @@
     rd.readAsText(f);
   });
 
-  /* ---------- seguridad: cierre por inactividad ---------- */
+  /* ---------- sesión: queda abierta hasta salir (cierre por inactividad desactivado a pedido del dueño) ---------- */
   var idleTimer = null, IDLE_MS = 20 * 60 * 1000;
   function bumpIdle() {
     if (!me) return; clearTimeout(idleTimer);
-    idleTimer = setTimeout(function () { if (me) logout('Cerramos tu sesión por inactividad. Entra de nuevo.'); }, IDLE_MS);
+    // sin cierre por inactividad: la sesión queda abierta en este equipo hasta tocar «Salir»
   }
   ['click', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, bumpIdle, { passive: true }); });
 
